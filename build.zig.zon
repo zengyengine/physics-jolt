@@ -1,0 +1,32 @@
+.{
+    .name = .physics_jolt,
+    .version = "0.1.0",
+    .fingerprint = 0xbdc5a1cdc44bb5f5,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .jolt = .{
+            .url = "https://github.com/jrouwe/JoltPhysics/archive/refs/tags/v5.7.0.tar.gz",
+            .hash = "N-V-__8AAJgyLAKn0VQnc3MlGUbJ7hXrEJNoZ4uxMLtBWrxJ",
+            .lazy = true,
+        },
+        .zengy = .{
+            .url = "https://github.com/zengyengine/zengy/archive/1d3eb33cf47b7f06c29864e47dd2011ee73fe922.tar.gz",
+            .hash = "zengy-0.3.0-QXZEGhNQXwONayNs8ZGlqCs5HwBZmsakFdNP6ceOIqNs",
+            .lazy = true,
+        },
+        .character = .{
+            .url = "https://github.com/zengyengine/character/archive/7e2c505b1223a58ea1262431613a963c4544503c.tar.gz",
+            .hash = "character-0.1.0-nz3rAUQAAgB62d8rK2w2fthYVGBs44po71nyMlhfB3zN",
+            .lazy = true,
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "zengy.toml",
+        "src",
+        "tests",
+        "README.md",
+        "LICENSE",
+    },
+}
