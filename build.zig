@@ -13,7 +13,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const zengy = b.dependency("zengy", .{ .target = target, .optimize = optimize });
+    const zengy = b.dependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true });
     const engine_mod = zengy.module("engine");
     const zengy_mod = zengy.module("zengy");
     const physics_mod = zengy.module("physics");
