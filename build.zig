@@ -1,28 +1,12 @@
-// Build script for the optional JoltPhysics backend plugin (`official.physics.jolt`).
-//
-// Kept out of the root build on purpose: `jolt` is only fetched when this package is built
-// (`cd packages/physics/jolt && zig build`), so the engine and visual demos never depend on it.
-//
-// Outputs:
-// - `zengy_physics_jolt` shared library (installed to zig-out/lib)
-// - `zig build test` runs the Jolt backend tests
-
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
-    if (b.option(bool, "source-only", "Expose source files without resolving SDK dependencies") orelse false) return;
-    const target = b.standardTargetOptions(.{});
-    const optimize = b.standardOptimizeOption(.{});
+    if (!(b.option(bool, "source-only", "Use sources in consuming SDK") orelse false)) @panic("Use the standalone package release for independent builds.");
+}
 
-    const zengy = b.lazyDependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true }) orelse return;
-    const character = b.lazyDependency("character", .{ .target = target, .optimize = optimize }) orelse return;
-    const engine_mod = zengy.module("engine");
-    const zengy_mod = zengy.module("zengy");
-    const physics_mod = zengy.module("physics");
-    const animation_mod = zengy.module("animation");
-    const character_mod = character.module("character");
-
-    const jolt_dep = b.lazyDependency("jolt", .{}) orelse return;
+/// Construct the native backend in the consuming SDK module graph.
+pub fn createBackend(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.builtin.OptimizeMode, engine_mod: *std.Build.Module, physics_mod: *std.Build.Module) ?*std.Build.Module {
+    const jolt_dep = b.lazyDependency("jolt", .{}) orelse return null;
 
     const jolt_c_mod = b.createModule(.{
         .target = target,
@@ -186,7 +170,7 @@ pub fn build(b: *std.Build) void {
         .root_module = jolt_c_mod,
     });
 
-    const physics_jolt_mod = b.addModule("physics_jolt", .{
+    const physics_jolt_mod = b.createModule(.{
         .root_source_file = b.path("src/physics_jolt.zig"),
         .target = target,
         .optimize = optimize,
@@ -198,63 +182,5 @@ pub fn build(b: *std.Build) void {
     physics_jolt_mod.addIncludePath(b.path("src"));
     physics_jolt_mod.linkLibrary(jolt_c_lib);
 
-    const jolt_plugin_mod = b.createModule(.{
-        .root_source_file = b.path("src/plugin_entry.zig"),
-        .target = target,
-        .optimize = optimize,
-        .link_libc = true,
-        .link_libcpp = true,
-    });
-    jolt_plugin_mod.addImport("engine", engine_mod);
-    jolt_plugin_mod.addImport("physics", physics_mod);
-    jolt_plugin_mod.addImport("physics_jolt", physics_jolt_mod);
-
-    const jolt_plugin_lib = b.addLibrary(.{
-        .name = "zengy_physics_jolt",
-        .linkage = .dynamic,
-        .root_module = jolt_plugin_mod,
-    });
-    b.installArtifact(jolt_plugin_lib);
-
-    const test_options = b.addOptions();
-    test_options.addOptionPath("jolt_plugin_path", jolt_plugin_lib.getEmittedBin());
-
-    const test_step = b.step("test", "Run physics_jolt backend tests");
-    const jolt_tests = b.addTest(.{
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("tests/physics_jolt_tests.zig"),
-            .target = target,
-            .optimize = optimize,
-            .link_libc = true,
-            .link_libcpp = true,
-            .imports = &.{
-                .{ .name = "engine", .module = engine_mod },
-                .{ .name = "zengy", .module = zengy_mod },
-                .{ .name = "physics", .module = physics_mod },
-                .{ .name = "physics_jolt", .module = physics_jolt_mod },
-                .{ .name = "character", .module = character_mod },
-                .{ .name = "animation", .module = animation_mod },
-                .{ .name = "build_options", .module = test_options.createModule() },
-            },
-        }),
-    });
-    test_step.dependOn(&b.addRunArtifact(jolt_tests).step);
-
-    const character_jolt_tests = b.addTest(.{
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("tests/character_jolt_tests.zig"),
-            .target = target,
-            .optimize = optimize,
-            .link_libc = true,
-            .link_libcpp = true,
-            .imports = &.{
-                .{ .name = "engine", .module = engine_mod },
-                .{ .name = "zengy", .module = zengy_mod },
-                .{ .name = "physics", .module = physics_mod },
-                .{ .name = "physics_jolt", .module = physics_jolt_mod },
-                .{ .name = "character", .module = character_mod },
-            },
-        }),
-    });
-    test_step.dependOn(&b.addRunArtifact(character_jolt_tests).step);
+    return physics_jolt_mod;
 }
