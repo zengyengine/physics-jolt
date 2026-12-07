@@ -10,13 +10,13 @@
             .lazy = true,
         },
         .zengy = .{
-            .url = "https://github.com/zengyengine/zengy/archive/050549ff193054657d67d77cae85a017ca447817.tar.gz",
-            .hash = "zengy-0.3.0-QXZEGsViXgPJM0k5kCw3c9297C_EvPA34Q7SEm09T3cm",
+            .url = "https://github.com/zengyengine/zengy/archive/1d3eb33cf47b7f06c29864e47dd2011ee73fe922.tar.gz",
+            .hash = "zengy-0.3.0-QXZEGhNQXwONayNs8ZGlqCs5HwBZmsakFdNP6ceOIqNs",
             .lazy = true,
         },
         .character = .{
-            .url = "https://github.com/zengyengine/character/archive/d8f5576b55c86e43cffeeb4f220b3e0ba878aca1.tar.gz",
-            .hash = "character-0.1.0-nz3rASEAAgBEvzgKx7FdYPLnXFHCDQi-5WFiNRndU2dL",
+            .url = "https://github.com/zengyengine/character/archive/7e2c505b1223a58ea1262431613a963c4544503c.tar.gz",
+            .hash = "character-0.1.0-nz3rAUQAAgB62d8rK2w2fthYVGBs44po71nyMlhfB3zN",
             .lazy = true,
         },
     },
