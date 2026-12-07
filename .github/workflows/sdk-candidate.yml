@@ -10,5 +10,5 @@ jobs:
   validate:
     uses: zengyengine/.github/.github/workflows/independent-sdk-candidate.yml@b48c58ea5e86d65db8dfd4fda8f796d3b49a0680
     with:
-      sdk-commit: '050549ff193054657d67d77cae85a017ca447817'
-      character-commit: 'd8f5576b55c86e43cffeeb4f220b3e0ba878aca1'
+      sdk-commit: '1d3eb33cf47b7f06c29864e47dd2011ee73fe922'
+      character-commit: '7e2c505b1223a58ea1262431613a963c4544503c'
