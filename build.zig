@@ -10,17 +10,19 @@
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
+    if (b.option(bool, "source-only", "Expose source files without resolving SDK dependencies") orelse false) return;
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const zengy = b.dependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true });
+    const zengy = b.lazyDependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true }) orelse return;
+    const character = b.lazyDependency("character", .{ .target = target, .optimize = optimize }) orelse return;
     const engine_mod = zengy.module("engine");
     const zengy_mod = zengy.module("zengy");
     const physics_mod = zengy.module("physics");
     const animation_mod = zengy.module("animation");
-    const character_mod = zengy.module("character");
+    const character_mod = character.module("character");
 
-    const jolt_dep = b.dependency("jolt", .{});
+    const jolt_dep = b.lazyDependency("jolt", .{}) orelse return;
 
     const jolt_c_mod = b.createModule(.{
         .target = target,
