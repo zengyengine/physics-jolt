@@ -1,9 +1,16 @@
 # Jolt physics
 
-Jolt 5.7.0 is the recommended primary solver. It provides the current rigid body, pose, velocity, force, impulse and single-raycast integration. Install with `zengy add physics-jolt` using a matching SDK; the current source manifest has a local SDK dependency and standalone projects may need `--fork`. For a source checkout, the package has its own `build.zig` and tests. The shared library attaches to physics ABI 4, with one exclusive backend per service. Sensors, collision events, compound collider lifecycle, multi-hit rays and overlap are not exposed. Do not infer all Jolt library features from its engine integration.
+The optional native Jolt backend implements Zengy's backend-neutral physics contract. The package has its own build, SDK compatibility pin, C ABI integration and tests. The solver is independent of the core SDK. Consult the pinned implementation and capability tests for supported queries, bodies, shapes, contacts and constraints; the entire upstream Jolt API is not automatically exposed.
 
-See [official package documentation](../../../docs/packages/official/physics-jolt.md) and [package usage](../../../docs/packages/using-packages.md).
+See [official package documentation](https://github.com/zengyengine/website/blob/main/content/docs/packages/official/physics-jolt.md) and [package usage](https://github.com/zengyengine/website/blob/main/content/docs/packages/using-packages.md).
 
-## Migration status
+## Published release and installation
 
-This is a source snapshot from the engine migration branch, not an independent package release. Standalone dependency wiring and compatibility tests must be completed before publishing.
+[v0.1.0](https://github.com/zengyengine/physics-jolt/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0. From a compatible managed game, run:
+
+```sh
+zengy add physics-jolt
+zengy run
+```
+
+The CLI resolves compatible package pins and generates runtime composition. The native library is compiled and selected by the managed composition. Custom unmanaged applications explicitly integrate the public package API. Use the [registry](https://github.com/zengyengine/registry) for compatible published versions. For development, inspect build.zig.zon and zengy.toml and run the package's standalone tests with the pinned Zig toolchain. Main may contain post-release changes; published tags remain immutable.
