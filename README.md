@@ -6,7 +6,7 @@ See [official package documentation](https://github.com/zengyengine/website/blob
 
 ## Published release and installation
 
-[v0.1.0](https://github.com/zengyengine/physics-jolt/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0. From a compatible managed game, run:
+[v0.1.0](https://github.com/zengyengine/physics-jolt/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0; 0.2.0 targets SDK 0.4 (`engine = "^0.4.0"`) and is not yet published. From a compatible managed game, run:
 
 ```sh
 zengy add physics-jolt
