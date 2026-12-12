@@ -1639,13 +1639,12 @@ test "end-to-end Jolt + Character + Animation pipeline with BoneAttachment and P
 
     // 4. Animated hand bone + BoneAttachment child entity.
     const hand_bone = try app.world.spawn();
-    try app.world.set(hand_bone, scene.Parent, .{ .entity = char_ent });
     try app.world.set(hand_bone, LocalTransform3D, .{});
     try app.world.set(hand_bone, GlobalTransform3D, .{});
     try app.world.set(hand_bone, animation.AnimationTarget, .{ .id = hand_tid, .player = char_ent });
+    try scene.graph.reparent(&app.world, hand_bone, char_ent, .{});
 
     const weapon_ent = try app.world.spawn();
-    try app.world.set(weapon_ent, scene.Parent, .{ .entity = char_ent });
     try app.world.set(weapon_ent, LocalTransform3D, .{});
     try app.world.set(weapon_ent, GlobalTransform3D, .{});
     try app.world.set(weapon_ent, animation.BoneAttachment, .{
@@ -1653,7 +1652,7 @@ test "end-to-end Jolt + Character + Animation pipeline with BoneAttachment and P
         .bone_entity = hand_bone,
         .offset_pos = .{ 0.0, 0.5, 0.0 },
     });
-    try scene.graph.rebuildLinks(&app.world);
+    try scene.graph.reparent(&app.world, weapon_ent, char_ent, .{});
 
     const fixed_dt: f64 = 1.0 / 60.0;
 
