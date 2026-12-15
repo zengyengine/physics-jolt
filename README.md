@@ -4,13 +4,8 @@ The optional native Jolt backend implements Zengy's backend-neutral physics cont
 
 See [official package documentation](https://github.com/zengyengine/website/blob/main/content/docs/packages/official/physics-jolt.md) and [package usage](https://github.com/zengyengine/website/blob/main/content/docs/packages/using-packages.md).
 
-## Published release and installation
+## Zig Build integration
 
-[v0.1.0](https://github.com/zengyengine/physics-jolt/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0; 0.2.0 targets SDK 0.4 (`engine = "^0.4.0"`) and is not yet published. From a compatible managed game, run:
+Physics Jolt is an optional native provider. Add its versioned package as a Zig dependency only when your project selects it, then compose it explicitly from your own `build.zig` with the project's shared SDK and Character modules. The package build produces the provider library and its `module()` descriptor; your project decides when to compile, ship and register that library. No CLI, registry lookup or implicit download is required at runtime.
 
-```sh
-zengy add physics-jolt
-zengy run
-```
-
-The CLI resolves compatible package pins and generates runtime composition. The native library is compiled and selected by the managed composition. Custom unmanaged applications explicitly integrate the public package API. Use the [registry](https://github.com/zengyengine/registry) for compatible published versions. For development, inspect build.zig.zon and zengy.toml and run the package's standalone tests with the pinned Zig toolchain. Main may contain post-release changes; published tags remain immutable.
+The package's `build.zig.zon` pins Jolt, Zengy and Character. Run `zig build test` with Zig 0.17.1 to validate the provider and its C ABI integration. Physics Jolt 0.2.0 targets SDK 0.4.x; 0.1.0 targets SDK 0.3.x. Consult the [provider documentation](https://github.com/zengyengine/website/blob/main/content/docs/packages/official/physics-jolt.md) for its supported capabilities and distribution requirements.
