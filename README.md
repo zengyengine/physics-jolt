@@ -6,6 +6,8 @@ See [official package documentation](https://github.com/zengyengine/website/blob
 
 ## Zig Build integration
 
+For a consumer-owned SDK build, pass `.@"source-only" = true` in the package dependency options before composing the module with your selected SDK. This prevents a second SDK resolution; standalone package tests use the default build mode.
+
 Physics Jolt is an optional native provider. Add its versioned package as a Zig dependency only when your project selects it, then compose it explicitly from your own `build.zig` with the project's shared SDK and Character modules. The package build produces the provider library and its `module()` descriptor; your project decides when to compile, ship and register that library. No CLI, registry lookup or implicit download is required at runtime.
 
 The package's `build.zig.zon` pins Jolt, Zengy and Character. Run `zig build test` with Zig 0.17.1 to validate the provider and its C ABI integration. Physics Jolt 0.2.0 targets SDK 0.5.0. Consult the [provider documentation](https://github.com/zengyengine/website/blob/main/content/docs/packages/official/physics-jolt.md) for its supported capabilities and distribution requirements.
